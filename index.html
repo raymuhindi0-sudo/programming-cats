@@ -1,0 +1,408 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andy Ray Muhindi | Programming CATs Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- STUDENT DETAILS HEADER -->
+    <header class="bg-white border-b border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <span class="inline-block text-xs font-mono uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-md mb-3">
+                        Student Academic Portfolio
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+                        Andy Ray Muhindi
+                    </h1>
+                </div>
+
+                <!-- Action Button to Add New CAT -->
+                <div>
+                    <button id="open-add-modal-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-sm font-medium transition-colors shadow-sm">
+                        <i class="fa-solid fa-plus text-xs"></i>
+                        <span>Add New CAT</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Core Student Metadata Grid (Name, Reg Number, Course Only) -->
+            <div class="mt-6 pt-6 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                <!-- Full Name -->
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+                    <p class="text-xs font-mono uppercase text-slate-500">Full Name</p>
+                    <p class="mt-1 text-sm sm:text-base font-semibold text-slate-900">Andy Ray Muhindi</p>
+                </div>
+
+                <!-- Registration Number (Edit directly in HTML below or click Edit icon) -->
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+                    <div class="flex items-center justify-between">
+                        <p class="text-xs font-mono uppercase text-slate-500">Registration Number</p>
+                        <button id="edit-reg-btn" type="button" title="Edit Registration Number" class="text-xs text-blue-600 hover:text-blue-800 font-medium">
+                            <i class="fa-solid fa-pen-to-square"></i> Edit
+                        </button>
+                    </div>
+                    <!-- EDIT YOUR EXACT REG NUMBER INSIDE THE SPAN BELOW -->
+                    <p id="student-reg-number" class="mt-1 text-sm sm:text-base font-mono font-semibold text-slate-900">
+                        CIT-223-XXXX/2026
+                    </p>
+                </div>
+
+                <!-- Course -->
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+                    <p class="text-xs font-mono uppercase text-slate-500">Course</p>
+                    <p class="mt-1 text-sm font-semibold text-slate-900 leading-snug">
+                        Bachelor of Science in Computer Technology
+                    </p>
+                    <p class="text-xs text-slate-500 mt-0.5">Multimedia University of Kenya</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- PROGRAMMING CATS SECTION -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900">Programming CATs</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Continuous Assessment Tests &amp; C Programming Solutions</p>
+            </div>
+            <span id="cat-count-badge" class="text-xs font-mono font-medium bg-slate-200/70 text-slate-700 px-3 py-1 rounded-full">
+                2 CATs
+            </span>
+        </div>
+
+        <!-- List of Programming CAT Cards -->
+        <div id="cats-container" class="space-y-4">
+            <!-- CAT Cards injected via JavaScript -->
+        </div>
+    </main>
+
+    <!-- SIMPLE FOOTER -->
+    <footer class="border-t border-slate-200 bg-white py-5 mt-12">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <span>Andy Ray Muhindi &bull; BSc. Computer Technology</span>
+            <span id="footer-reg">CIT-223-XXXX/2026</span>
+        </div>
+    </footer>
+
+    <!-- VIEW CODE / SOLUTION MODAL -->
+    <div id="code-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="w-full max-w-2xl bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
+                <div>
+                    <span id="view-modal-tag" class="text-xs font-mono text-blue-700 font-semibold">CAT 1</span>
+                    <h3 id="view-modal-title" class="text-lg font-bold text-slate-900">CAT Title</h3>
+                </div>
+                <button id="close-code-modal" type="button" aria-label="Close" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 max-h-[75vh] overflow-y-auto space-y-4">
+                <div>
+                    <p class="text-xs font-mono uppercase text-slate-400 mb-1">Question / Task Summary</p>
+                    <p id="view-modal-desc" class="text-sm text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-xs font-mono uppercase text-slate-400">C Source Code Solution</p>
+                        <button id="copy-code-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-mono font-medium transition-colors">
+                            <i class="fa-regular fa-copy"></i>
+                            <span id="copy-code-text">Copy Code</span>
+                        </button>
+                    </div>
+                    <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs sm:text-sm font-mono overflow-x-auto leading-relaxed"><code id="view-modal-code"></code></pre>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button id="done-code-modal" type="button" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-medium">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD NEW CAT MODAL -->
+    <div id="add-cat-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="w-full max-w-xl bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+                <h3 class="text-lg font-bold text-slate-900">Add Programming CAT</h3>
+                <button id="close-add-modal" type="button" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="add-cat-form" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label for="cat-label" class="block text-xs font-semibold text-slate-600 mb-1">CAT Number</label>
+                        <input type="text" id="cat-label" required placeholder="e.g. CAT 3" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-blue-600">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label for="cat-title" class="block text-xs font-semibold text-slate-600 mb-1">Topic / Title</label>
+                        <input type="text" id="cat-title" required placeholder="e.g. Arrays and Loops in C" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-blue-600">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="cat-desc" class="block text-xs font-semibold text-slate-600 mb-1">Problem Description</label>
+                    <input type="text" id="cat-desc" required placeholder="Brief summary of what the CAT program does" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-blue-600">
+                </div>
+
+                <div>
+                    <label for="cat-code" class="block text-xs font-semibold text-slate-600 mb-1">C Code / Solution</label>
+                    <textarea id="cat-code" rows="6" required placeholder="#include <stdio.h>&#10;&#10;int main() {&#10;    // Paste your C code here&#10;    return 0;&#10;}" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-xs focus:outline-none focus:border-blue-600"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-3">
+                    <button id="cancel-add-modal" type="button" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-5 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-sm font-medium">
+                        Save CAT
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- INLINE REGISTRATION NUMBER EDIT MODAL -->
+    <div id="reg-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="w-full max-w-sm bg-white rounded-2xl border border-slate-200 shadow-xl p-6">
+            <h3 class="text-base font-bold text-slate-900">Update Registration Number</h3>
+            <p class="text-xs text-slate-500 mt-1">Enter your Multimedia University of Kenya registration number.</p>
+            <form id="reg-form" class="mt-4 space-y-4">
+                <input type="text" id="reg-input" required placeholder="e.g. CIT-223-0045/2026" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-sm focus:outline-none focus:border-blue-600">
+                <div class="flex justify-end gap-2">
+                    <button id="cancel-reg-btn" type="button" class="px-3.5 py-2 rounded-lg border border-slate-300 text-xs font-medium text-slate-700">Cancel</button>
+                    <button type="submit" class="px-4 py-2 rounded-lg bg-blue-700 text-white text-xs font-medium">Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- APPLICATION SCRIPT -->
+    <script>
+        /**
+         * Default Programming CATs List
+         * You can edit these directly in the array below or use the "Add New CAT" button on the page.
+         */
+        const defaultCats = [
+            {
+                id: 'cat-1',
+                label: 'CAT 1',
+                title: 'C Data Types, Variables & Formatted I/O',
+                date: 'Semester 1',
+                description: 'A C program demonstrating primitive data types (int, float, double, char), arithmetic expressions, and formatted user input/output using scanf() and printf().',
+                code: `#include <stdio.h>
+
+int main() {
+    char studentInitial;
+    int unitsRegistered;
+    float catScore, examScore, totalScore;
+
+    printf("Enter Student First Initial: ");
+    scanf(" %c", &studentInitial);
+
+    printf("Enter Number of Units Registered: ");
+    scanf("%d", &unitsRegistered);
+
+    printf("Enter CAT Score (out of 30): ");
+    scanf("%f", &catScore);
+
+    printf("Enter Final Exam Score (out of 70): ");
+    scanf("%f", &examScore);
+
+    totalScore = catScore + examScore;
+
+    printf("\\n--- Student Summary ---\\n");
+    printf("Initial: %c\\n", studentInitial);
+    printf("Units: %d\\n", unitsRegistered);
+    printf("Total Marks: %.2f%%\\n", totalScore);
+
+    return 0;
+}`
+            },
+            {
+                id: 'cat-2',
+                label: 'CAT 2',
+                title: 'User-Defined Functions & Modular Calculation in C',
+                date: 'Semester 1',
+                description: 'Implementation of function prototypes, parameter passing, and return values in C to compute student grade classifications cleanly.',
+                code: `#include <stdio.h>
+
+// Function prototypes
+float calculateAverage(float m1, float m2, float m3);
+char determineGrade(float avg);
+
+int main() {
+    float sub1, sub2, sub3, average;
+    char grade;
+
+    printf("Enter marks for 3 Computer Technology units: ");
+    scanf("%f %f %f", &sub1, &sub2, &sub3);
+
+    average = calculateAverage(sub1, sub2, sub3);
+    grade = determineGrade(average);
+
+    printf("Average Mark: %.2f\\n", average);
+    printf("Final Grade: %c\\n", grade);
+
+    return 0;
+}
+
+float calculateAverage(float m1, float m2, float m3) {
+    return (m1 + m2 + m3) / 3.0;
+}
+
+char determineGrade(float avg) {
+    if (avg >= 70.0) return 'A';
+    else if (avg >= 60.0) return 'B';
+    else if (avg >= 50.0) return 'C';
+    else if (avg >= 40.0) return 'D';
+    else return 'E';
+}`
+            }
+        ];
+
+        // Load saved CATs from localStorage if available, otherwise use defaults
+        let programmingCats = JSON.parse(localStorage.getItem('andy_programming_cats')) || defaultCats;
+
+        // Load saved Registration Number if updated via UI
+        const savedReg = localStorage.getItem('andy_reg_number');
+        if (savedReg) {
+            document.getElementById('student-reg-number').textContent = savedReg;
+            document.getElementById('footer-reg').textContent = savedReg;
+        }
+
+        const catsContainer = document.getElementById('cats-container');
+        const catCountBadge = document.getElementById('cat-count-badge');
+
+        /**
+         * Renders all Programming CAT cards
+         */
+        function renderCats() {
+            catsContainer.innerHTML = '';
+            catCountBadge.textContent = `${programmingCats.length} ${programmingCats.length === 1 ? 'CAT' : 'CATs'}`;
+
+            programmingCats.forEach(cat => {
+                const card = document.createElement('article');
+                card.className = 'bg-white rounded-xl p-5 sm:p-6 border border-slate-200 hover:border-blue-400 transition-colors shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+
+                card.innerHTML = `
+                    <div class="space-y-1.5">
+                        <div class="flex items-center gap-2.5">
+                            <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
+                                ${escapeHtml(cat.label)}
+                            </span>
+                            <span class="text-xs font-mono text-slate-400">C Language</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                            ${escapeHtml(cat.title)}
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed max-w-2xl">
+                            ${escapeHtml(cat.description)}
+                        </p>
+                    </div>
+
+                    <div class="shrink-0 flex items-center gap-2 pt-2 sm:pt-0">
+                        <button type="button" data-id="${cat.id}" class="view-code-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-blue-700 text-white text-xs sm:text-sm font-medium transition-colors">
+                            <i class="fa-solid fa-code"></i>
+                            <span>View Code / Solution</span>
+                        </button>
+                    </div>
+                `;
+
+                catsContainer.appendChild(card);
+            });
+
+            // Attach modal openers
+            document.querySelectorAll('.view-code-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    openCodeModal(btn.getAttribute('data-id'));
+                });
+            });
+        }
+
+        /**
+         * Escapes HTML special characters to safely display C headers like <stdio.h>
+         */
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // View Code Modal Controls
+        const codeModal = document.getElementById('code-modal');
+        const copyCodeBtn = document.getElementById('copy-code-btn');
+        const copyCodeText = document.getElementById('copy-code-text');
+        let activeCodeString = '';
+
+        function openCodeModal(id) {
+            const cat = programmingCats.find(item => item.id === id);
+            if (!cat) return;
+
+            document.getElementById('view-modal-tag').textContent = cat.label;
+            document.getElementById('view-modal-title').textContent = cat.title;
+            document.getElementById('view-modal-desc').textContent = cat.description;
+            document.getElementById('view-modal-code').textContent = cat.code;
+            activeCodeString = cat.code;
+            copyCodeText.textContent = 'Copy Code';
+
+            codeModal.classList.remove('hidden');
+            codeModal.classList.add('flex');
+        }
+
+        function closeCodeModal() {
+            codeModal.classList.add('hidden');
+            codeModal.classList.remove('flex');
+        }
+
+        document.getElementById('close-code-modal').addEventListener('click', closeCodeModal);
+        document.getElementById('done-code-modal').addEventListener('click', closeCodeModal);
+        codeModal.addEventListener('click', (e) => {
+            if (e.target === codeModal) closeCodeModal();
+        });
+
+        // Copy C Code to Clipboard
+        copyCodeBtn.addEventListener('click', () => {
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = activeCodeString;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            try {
+                document.execCommand('copy');
