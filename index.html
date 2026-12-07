@@ -1,408 +1,604 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Andy Ray Muhindi | Programming CATs Portfolio</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andy Ray Muhindi | Programming CATs</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-subtle: #f1f3f6;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --radius: 12px;
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 32px 18px 64px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .student-header {
+      margin-bottom: 24px;
+    }
+
+    .student-name {
+      margin: 0 0 16px;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .info-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .info-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .section-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: var(--danger-soft);
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+
+    .cats-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .cat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cat-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--muted);
+    }
+
+    .status-pill.uploaded {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .dropzone {
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 22px 16px;
+      text-align: center;
+      background: #fafbfc;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .dropzone-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+
+    .dropzone-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .file-meta {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .cat-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .preview-box {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #0f172a;
+      color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: #1e293b;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    .preview-code {
+      margin: 0;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 360px;
+      overflow: auto;
+    }
+
+    .preview-image {
+      display: block;
+      max-width: 100%;
+      max-height: 420px;
+      margin: 0 auto;
+      background: var(--surface);
+    }
+
+    .preview-frame {
+      width: 100%;
+      height: 420px;
+      border: 0;
+      background: var(--surface);
+      display: block;
+    }
+
+    .bottom-add {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
-
-    <!-- STUDENT DETAILS HEADER -->
-    <header class="bg-white border-b border-slate-200">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div>
-                    <span class="inline-block text-xs font-mono uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-md mb-3">
-                        Student Academic Portfolio
-                    </span>
-                    <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-                        Andy Ray Muhindi
-                    </h1>
-                </div>
-
-                <!-- Action Button to Add New CAT -->
-                <div>
-                    <button id="open-add-modal-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-sm font-medium transition-colors shadow-sm">
-                        <i class="fa-solid fa-plus text-xs"></i>
-                        <span>Add New CAT</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Core Student Metadata Grid (Name, Reg Number, Course Only) -->
-            <div class="mt-6 pt-6 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-                <!-- Full Name -->
-                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/70">
-                    <p class="text-xs font-mono uppercase text-slate-500">Full Name</p>
-                    <p class="mt-1 text-sm sm:text-base font-semibold text-slate-900">Andy Ray Muhindi</p>
-                </div>
-
-                <!-- Registration Number (Edit directly in HTML below or click Edit icon) -->
-                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/70">
-                    <div class="flex items-center justify-between">
-                        <p class="text-xs font-mono uppercase text-slate-500">Registration Number</p>
-                        <button id="edit-reg-btn" type="button" title="Edit Registration Number" class="text-xs text-blue-600 hover:text-blue-800 font-medium">
-                            <i class="fa-solid fa-pen-to-square"></i> Edit
-                        </button>
-                    </div>
-                    <!-- EDIT YOUR EXACT REG NUMBER INSIDE THE SPAN BELOW -->
-                    <p id="student-reg-number" class="mt-1 text-sm sm:text-base font-mono font-semibold text-slate-900">
-                        CIT-222-013/2026
-                    </p>
-                </div>
-
-                <!-- Course -->
-                <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/70">
-                    <p class="text-xs font-mono uppercase text-slate-500">Course</p>
-                    <p class="mt-1 text-sm font-semibold text-slate-900 leading-snug">
-                        Bachelor of Science in Computer Technology
-                    </p>
-                    <p class="text-xs text-slate-500 mt-0.5">Multimedia University of Kenya</p>
-                </div>
-            </div>
+<body>
+  <main class="container">
+    <section class="card student-header" aria-label="Student Details">
+      <h1 class="student-name">Andy Ray Muhindi</h1>
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="info-label">Name</div>
+          <div class="info-value">Andy Ray Muhindi</div>
         </div>
-    </header>
-
-    <!-- PROGRAMMING CATS SECTION -->
-    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
-        <div class="flex items-center justify-between mb-6">
-            <div>
-                <h2 class="text-lg sm:text-xl font-bold text-slate-900">Programming CATs</h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Continuous Assessment Tests &amp; C Programming Solutions</p>
-            </div>
-            <span id="cat-count-badge" class="text-xs font-mono font-medium bg-slate-200/70 text-slate-700 px-3 py-1 rounded-full">
-                2 CATs
-            </span>
+        <div class="info-box">
+          <div class="info-label">Registration Number</div>
+          <div class="info-value">CIT-222-013/2026</div>
         </div>
-
-        <!-- List of Programming CAT Cards -->
-        <div id="cats-container" class="space-y-4">
-            <!-- CAT Cards injected via JavaScript -->
+        <div class="info-box">
+          <div class="info-label">Course</div>
+          <div class="info-value">Bachelor of Science in Computer Technology - Multimedia University of Kenya</div>
         </div>
-    </main>
+      </div>
+    </section>
 
-    <!-- SIMPLE FOOTER -->
-    <footer class="border-t border-slate-200 bg-white py-5 mt-12">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-            <span>Andy Ray Muhindi &bull; BSc. Computer Technology</span>
-            <span id="footer-reg">CIT-222-013/2026</span>
-        </div>
-    </footer>
-
-    <!-- VIEW CODE / SOLUTION MODAL -->
-    <div id="code-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-        <div class="w-full max-w-2xl bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
-            <!-- Modal Header -->
-            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
-                <div>
-                    <span id="view-modal-tag" class="text-xs font-mono text-blue-700 font-semibold">CAT 1</span>
-                    <h3 id="view-modal-title" class="text-lg font-bold text-slate-900">CAT Title</h3>
-                </div>
-                <button id="close-code-modal" type="button" aria-label="Close" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-
-            <!-- Modal Body -->
-            <div class="p-6 max-h-[75vh] overflow-y-auto space-y-4">
-                <div>
-                    <p class="text-xs font-mono uppercase text-slate-400 mb-1">Question / Task Summary</p>
-                    <p id="view-modal-desc" class="text-sm text-slate-700 leading-relaxed"></p>
-                </div>
-
-                <div>
-                    <div class="flex items-center justify-between mb-2">
-                        <p class="text-xs font-mono uppercase text-slate-400">C Source Code Solution</p>
-                        <button id="copy-code-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-mono font-medium transition-colors">
-                            <i class="fa-regular fa-copy"></i>
-                            <span id="copy-code-text">Copy Code</span>
-                        </button>
-                    </div>
-                    <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs sm:text-sm font-mono overflow-x-auto leading-relaxed"><code id="view-modal-code"></code></pre>
-                </div>
-            </div>
-
-            <!-- Modal Footer -->
-            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
-                <button id="done-code-modal" type="button" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-medium">
-                    Close
-                </button>
-            </div>
-        </div>
+    <div class="section-bar">
+      <h2 class="section-title">Programming CATs</h2>
+      <button type="button" class="btn btn-primary add-cat-btn">+ Add CAT</button>
     </div>
 
-    <!-- ADD NEW CAT MODAL -->
-    <div id="add-cat-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-        <div class="w-full max-w-xl bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
-            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-                <h3 class="text-lg font-bold text-slate-900">Add Programming CAT</h3>
-                <button id="close-add-modal" type="button" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
+    <div id="catsList" class="cats-list"></div>
 
-            <form id="add-cat-form" class="p-6 space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div>
-                        <label for="cat-label" class="block text-xs font-semibold text-slate-600 mb-1">CAT Number</label>
-                        <input type="text" id="cat-label" required placeholder="e.g. CAT 3" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-blue-600">
-                    </div>
-                    <div class="sm:col-span-2">
-                        <label for="cat-title" class="block text-xs font-semibold text-slate-600 mb-1">Topic / Title</label>
-                        <input type="text" id="cat-title" required placeholder="e.g. Arrays and Loops in C" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-blue-600">
-                    </div>
-                </div>
-
-                <div>
-                    <label for="cat-desc" class="block text-xs font-semibold text-slate-600 mb-1">Problem Description</label>
-                    <input type="text" id="cat-desc" required placeholder="Brief summary of what the CAT program does" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-blue-600">
-                </div>
-
-                <div>
-                    <label for="cat-code" class="block text-xs font-semibold text-slate-600 mb-1">C Code / Solution</label>
-                    <textarea id="cat-code" rows="6" required placeholder="#include <stdio.h>&#10;&#10;int main() {&#10;    // Paste your C code here&#10;    return 0;&#10;}" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-xs focus:outline-none focus:border-blue-600"></textarea>
-                </div>
-
-                <div class="pt-2 flex items-center justify-end gap-3">
-                    <button id="cancel-add-modal" type="button" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50">
-                        Cancel
-                    </button>
-                    <button type="submit" class="px-5 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-sm font-medium">
-                        Save CAT
-                    </button>
-                </div>
-            </form>
-        </div>
+    <div class="bottom-add">
+      <button type="button" class="btn btn-primary add-cat-btn">+ Add CAT</button>
     </div>
+  </main>
 
-    <!-- INLINE REGISTRATION NUMBER EDIT MODAL -->
-    <div id="reg-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-        <div class="w-full max-w-sm bg-white rounded-2xl border border-slate-200 shadow-xl p-6">
-            <h3 class="text-base font-bold text-slate-900">Update Registration Number</h3>
-            <p class="text-xs text-slate-500 mt-1">Enter your Multimedia University of Kenya registration number.</p>
-            <form id="reg-form" class="mt-4 space-y-4">
-                <input type="text" id="reg-input" required placeholder="e.g. CIT-223-0045/2026" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono text-sm focus:outline-none focus:border-blue-600">
-                <div class="flex justify-end gap-2">
-                    <button id="cancel-reg-btn" type="button" class="px-3.5 py-2 rounded-lg border border-slate-300 text-xs font-medium text-slate-700">Cancel</button>
-                    <button type="submit" class="px-4 py-2 rounded-lg bg-blue-700 text-white text-xs font-medium">Update</button>
-                </div>
-            </form>
-        </div>
-    </div>
+  <script>
+    const STORAGE_KEY = "mmu_programming_cats_slots_v1";
 
-    <!-- APPLICATION SCRIPT -->
-    <script>
-        /**
-         * Default Programming CATs List
-         * You can edit these directly in the array below or use the "Add New CAT" button on the page.
-         */
-        const defaultCats = [
-            {
-                id: 'cat-1',
-                label: 'CAT 1',
-                title: 'C Data Types, Variables & Formatted I/O',
-                date: 'Semester 1',
-                description: 'A C program demonstrating primitive data types (int, float, double, char), arithmetic expressions, and formatted user input/output using scanf() and printf().',
-                code: `#include <stdio.h>
-
-int main() {
-    char studentInitial;
-    int unitsRegistered;
-    float catScore, examScore, totalScore;
-
-    printf("Enter Student First Initial: ");
-    scanf(" %c", &studentInitial);
-
-    printf("Enter Number of Units Registered: ");
-    scanf("%d", &unitsRegistered);
-
-    printf("Enter CAT Score (out of 30): ");
-    scanf("%f", &catScore);
-
-    printf("Enter Final Exam Score (out of 70): ");
-    scanf("%f", &examScore);
-
-    totalScore = catScore + examScore;
-
-    printf("\\n--- Student Summary ---\\n");
-    printf("Initial: %c\\n", studentInitial);
-    printf("Units: %d\\n", unitsRegistered);
-    printf("Total Marks: %.2f%%\\n", totalScore);
-
-    return 0;
-}`
-            },
-            {
-                id: 'cat-2',
-                label: 'CAT 2',
-                title: 'User-Defined Functions & Modular Calculation in C',
-                date: 'Semester 1',
-                description: 'Implementation of function prototypes, parameter passing, and return values in C to compute student grade classifications cleanly.',
-                code: `#include <stdio.h>
-
-// Function prototypes
-float calculateAverage(float m1, float m2, float m3);
-char determineGrade(float avg);
-
-int main() {
-    float sub1, sub2, sub3, average;
-    char grade;
-
-    printf("Enter marks for 3 Computer Technology units: ");
-    scanf("%f %f %f", &sub1, &sub2, &sub3);
-
-    average = calculateAverage(sub1, sub2, sub3);
-    grade = determineGrade(average);
-
-    printf("Average Mark: %.2f\\n", average);
-    printf("Final Grade: %c\\n", grade);
-
-    return 0;
-}
-
-float calculateAverage(float m1, float m2, float m3) {
-    return (m1 + m2 + m3) / 3.0;
-}
-
-char determineGrade(float avg) {
-    if (avg >= 70.0) return 'A';
-    else if (avg >= 60.0) return 'B';
-    else if (avg >= 50.0) return 'C';
-    else if (avg >= 40.0) return 'D';
-    else return 'E';
-}`
-            }
-        ];
-
-        // Load saved CATs from localStorage if available, otherwise use defaults
-        let programmingCats = JSON.parse(localStorage.getItem('andy_programming_cats')) || defaultCats;
-
-        // Load saved Registration Number if updated via UI
-        const savedReg = localStorage.getItem('andy_reg_number');
-        if (savedReg) {
-            document.getElementById('student-reg-number').textContent = savedReg;
-            document.getElementById('footer-reg').textContent = savedReg;
+    const toRoman = (num) => {
+      const numerals = [
+        [1000, "M"], [900, "CM"], [500, "D"], [400, "CD"],
+        [100, "C"], [90, "XC"], [50, "L"], [40, "XL"],
+        [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]
+      ];
+      let n = Math.max(1, Math.floor(num));
+      let out = "";
+      for (const [val, sym] of numerals) {
+        while (n >= val) {
+          out += sym;
+          n -= val;
         }
+      }
+      return out;
+    };
 
-        const catsContainer = document.getElementById('cats-container');
-        const catCountBadge = document.getElementById('cat-count-badge');
+    const makeDefaultCats = () => [
+      { id: "cat-1", title: "Cat I", file: null }
+    ];
 
-        /**
-         * Renders all Programming CAT cards
-         */
-        function renderCats() {
-            catsContainer.innerHTML = '';
-            catCountBadge.textContent = `${programmingCats.length} ${programmingCats.length === 1 ? 'CAT' : 'CATs'}`;
+    let cats = loadCats();
+    const previewState = {};
 
-            programmingCats.forEach(cat => {
-                const card = document.createElement('article');
-                card.className = 'bg-white rounded-xl p-5 sm:p-6 border border-slate-200 hover:border-blue-400 transition-colors shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4';
-
-                card.innerHTML = `
-                    <div class="space-y-1.5">
-                        <div class="flex items-center gap-2.5">
-                            <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
-                                ${escapeHtml(cat.label)}
-                            </span>
-                            <span class="text-xs font-mono text-slate-400">C Language</span>
-                        </div>
-                        <h3 class="text-base sm:text-lg font-bold text-slate-900">
-                            ${escapeHtml(cat.title)}
-                        </h3>
-                        <p class="text-sm text-slate-600 leading-relaxed max-w-2xl">
-                            ${escapeHtml(cat.description)}
-                        </p>
-                    </div>
-
-                    <div class="shrink-0 flex items-center gap-2 pt-2 sm:pt-0">
-                        <button type="button" data-id="${cat.id}" class="view-code-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-blue-700 text-white text-xs sm:text-sm font-medium transition-colors">
-                            <i class="fa-solid fa-code"></i>
-                            <span>View Code / Solution</span>
-                        </button>
-                    </div>
-                `;
-
-                catsContainer.appendChild(card);
-            });
-
-            // Attach modal openers
-            document.querySelectorAll('.view-code-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    openCodeModal(btn.getAttribute('data-id'));
-                });
-            });
+    function loadCats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return makeDefaultCats();
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed;
         }
+      } catch (e) {
+        // Fallback to default slot
+      }
+      return makeDefaultCats();
+    }
 
-        /**
-         * Escapes HTML special characters to safely display C headers like <stdio.h>
-         */
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
+    function saveCats() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cats));
+      } catch (e) {
+        alert("Storage limit reached for large files in this browser. Smaller files like .c, .txt, or compact images work best.");
+      }
+    }
+
+    function formatSize(bytes) {
+      if (typeof bytes !== "number") return "";
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function addCat() {
+      const nextIndex = cats.length + 1;
+      cats.push({
+        id: `cat-${Date.now()}-${nextIndex}`,
+        title: `Cat ${toRoman(nextIndex)}`,
+        file: null
+      });
+      saveCats();
+      render();
+    }
+
+    function handleFileSelection(catId, file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const target = cats.find((c) => c.id === catId);
+        if (!target) return;
+        target.file = {
+          name: file.name,
+          type: file.type || "application/octet-stream",
+          size: file.size,
+          dataUrl: reader.result
+        };
+        previewState[catId] = true;
+        saveCats();
+        render();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function downloadFile(file) {
+      if (!file || !file.dataUrl) return;
+      const link = document.createElement("a");
+      link.href = file.dataUrl;
+      link.download = file.name;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function removeFile(catId) {
+      const target = cats.find((c) => c.id === catId);
+      if (!target) return;
+      target.file = null;
+      previewState[catId] = false;
+      saveCats();
+      render();
+    }
+
+    function decodeBase64Text(dataUrl) {
+      try {
+        const base64 = dataUrl.split(",")[1] || "";
+        const binary = atob(base64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
         }
+        return new TextDecoder("utf-8").decode(bytes);
+      } catch (e) {
+        return "Unable to preview text content.";
+      }
+    }
 
-        // View Code Modal Controls
-        const codeModal = document.getElementById('code-modal');
-        const copyCodeBtn = document.getElementById('copy-code-btn');
-        const copyCodeText = document.getElementById('copy-code-text');
-        let activeCodeString = '';
+    function renderPreview(file) {
+      const box = document.createElement("div");
+      box.className = "preview-box";
 
-        function openCodeModal(id) {
-            const cat = programmingCats.find(item => item.id === id);
-            if (!cat) return;
+      const header = document.createElement("div");
+      header.className = "preview-header";
+      header.textContent = `Preview — ${file.name}`;
+      box.appendChild(header);
 
-            document.getElementById('view-modal-tag').textContent = cat.label;
-            document.getElementById('view-modal-title').textContent = cat.title;
-            document.getElementById('view-modal-desc').textContent = cat.description;
-            document.getElementById('view-modal-code').textContent = cat.code;
-            activeCodeString = cat.code;
-            copyCodeText.textContent = 'Copy Code';
+      const lowerName = (file.name || "").toLowerCase();
+      const mime = (file.type || "").toLowerCase();
 
-            codeModal.classList.remove('hidden');
-            codeModal.classList.add('flex');
-        }
+      if (mime.startsWith("image/") || /\.(png|jpe?g|gif|webp|bmp|svg)$/.test(lowerName)) {
+        const img = document.createElement("img");
+        img.className = "preview-image";
+        img.src = file.dataUrl;
+        img.alt = file.name;
+        box.appendChild(img);
+      } else if (mime === "application/pdf" || lowerName.endsWith(".pdf")) {
+        const frame = document.createElement("iframe");
+        frame.className = "preview-frame";
+        frame.src = file.dataUrl;
+        frame.title = file.name;
+        box.appendChild(frame);
+      } else {
+        const pre = document.createElement("pre");
+        pre.className = "preview-code";
+        pre.textContent = decodeBase64Text(file.dataUrl);
+        box.appendChild(pre);
+      }
 
-        function closeCodeModal() {
-            codeModal.classList.add('hidden');
-            codeModal.classList.remove('flex');
-        }
+      return box;
+    }
 
-        document.getElementById('close-code-modal').addEventListener('click', closeCodeModal);
-        document.getElementById('done-code-modal').addEventListener('click', closeCodeModal);
-        codeModal.addEventListener('click', (e) => {
-            if (e.target === codeModal) closeCodeModal();
+    function render() {
+      const list = document.getElementById("catsList");
+      list.innerHTML = "";
+
+      cats.forEach((cat, index) => {
+        const displayTitle = index === 0 ? "Cat I" : (cat.title || `Cat ${toRoman(index + 1)}`);
+        const card = document.createElement("article");
+        card.className = "cat-card";
+
+        const top = document.createElement("div");
+        top.className = "cat-top";
+
+        const titleEl = document.createElement("h3");
+        titleEl.className = "cat-title";
+        titleEl.textContent = displayTitle;
+
+        const status = document.createElement("span");
+        status.className = `status-pill ${cat.file ? "uploaded" : ""}`;
+        status.textContent = cat.file ? "Uploaded" : "No file uploaded";
+
+        top.appendChild(titleEl);
+        top.appendChild(status);
+        card.appendChild(top);
+
+        const fileInput = document.createElement("input");
+        fileInput.type = "file";
+        fileInput.accept = ".c,.h,.cpp,.txt,.md,.py,.java,.pdf,.png,.jpg,.jpeg,.webp,text/*,application/pdf,image/*";
+        fileInput.addEventListener("change", (e) => {
+          const selected = e.target.files && e.target.files[0];
+          handleFileSelection(cat.id, selected);
+          e.target.value = "";
         });
 
-        // Copy C Code to Clipboard
-        copyCodeBtn.addEventListener('click', () => {
-            const tempTextArea = document.createElement('textarea');
-            tempTextArea.value = activeCodeString;
-            document.body.appendChild(tempTextArea);
-            tempTextArea.select();
-            try {
-                document.execCommand('copy');
+        const dropzone = document.createElement("div");
+        dropzone.className = "dropzone";
+        dropzone.tabIndex = 0;
+        dropzone.setAttribute("role", "button");
+        dropzone.setAttribute("aria-label", `Upload file for ${displayTitle}`);
+
+        const dzTitle = document.createElement("p");
+        dzTitle.className = "dropzone-title";
+        dzTitle.textContent = cat.file ? "Click to choose a different file" : "Click to upload file";
+
+        const dzHint = document.createElement("p");
+        dzHint.className = "dropzone-hint";
+        dzHint.textContent = "Supports .c, .txt, .pdf, images, and code files";
+
+        dropzone.appendChild(dzTitle);
+        dropzone.appendChild(dzHint);
+
+        dropzone.addEventListener("click", () => fileInput.click());
+        dropzone.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            fileInput.click();
+          }
+        });
+        dropzone.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          dropzone.classList.add("dragover");
+        });
+        dropzone.addEventListener("dragleave", () => {
+          dropzone.classList.remove("dragover");
+        });
+        dropzone.addEventListener("drop", (e) => {
+          e.preventDefault();
+          dropzone.classList.remove("dragover");
+          const dropped = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          handleFileSelection(cat.id, dropped);
+        });
+
+        card.appendChild(fileInput);
+        card.appendChild(dropzone);
+
+        if (cat.file) {
+          const meta = document.createElement("div");
+          meta.className = "file-meta";
+          meta.textContent = `File: ${cat.file.name} (${formatSize(cat.file.size)})`;
+          card.appendChild(meta);
+
+          const actions = document.createElement("div");
+          actions.className = "cat-actions";
+
+          const previewBtn = document.createElement("button");
+          previewBtn.type = "button";
+          previewBtn.className = "btn";
+          const isOpen = !!previewState[cat.id];
+          previewBtn.textContent = isOpen ? "Hide Preview" : "Preview";
+          previewBtn.addEventListener("click", () => {
+            previewState[cat.id] = !previewState[cat.id];
+            render();
+          });
+
+          const replaceBtn = document.createElement("button");
+          replaceBtn.type = "button";
+          replaceBtn.className = "btn";
+          replaceBtn.textContent = "Replace";
+          replaceBtn.addEventListener("click", () => fileInput.click());
+
+          const downloadBtn = document.createElement("button");
+          downloadBtn.type = "button";
+          downloadBtn.className = "btn";
+          downloadBtn.textContent = "Download";
+          downloadBtn.addEventListener("click", () => downloadFile(cat.file));
+
+          const removeBtn = document.createElement("button");
+          removeBtn.type = "button";
+          removeBtn.className = "btn btn-danger";
+          removeBtn.textContent = "Remove";
+          removeBtn.addEventListener("click", () => removeFile(cat.id));
+
+          actions.appendChild(previewBtn);
+          actions.appendChild(replaceBtn);
+          actions.appendChild(downloadBtn);
+          actions.appendChild(removeBtn);
+          card.appendChild(actions);
+
+          if (previewState[cat.id]) {
+            card.appendChild(renderPreview(cat.file));
+          }
+        }
+
+        list.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".add-cat-btn").forEach((btn) => {
+      btn.addEventListener("click", addCat);
+    });
+
+    render();
+  </script>
+</body>
+</html>
